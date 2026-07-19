@@ -6,24 +6,22 @@ interface SearchBarProps {
 }
 
 export default function SearchBar({ onSubmit }: SearchBarProps) {
-  const handleSubmit = (formData: FormData) => {
-    const query = (formData.get("query") as string).trim();
+  function handleSubmit(formData: FormData) {
+    const query = formData.get("query");
 
-    if (!query) {
+    if (typeof query !== "string") {
+      return;
+    }
+
+    const trimmedQuery = query.trim();
+
+    if (!trimmedQuery) {
       toast.error("Please enter your search query.");
       return;
     }
 
-    onSubmit(query);
-
-    const input = document.querySelector(
-      'input[name="query"]'
-    ) as HTMLInputElement;
-
-    if (input) {
-      input.value = "";
-    }
-  };
+    onSubmit(trimmedQuery);
+  }
 
   return (
     <header className={css.header}>
